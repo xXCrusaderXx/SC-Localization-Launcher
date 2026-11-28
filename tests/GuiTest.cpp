@@ -392,23 +392,37 @@ class GuiTest : public QObject
         QVERIFY(row);
         QVERIFY(!row->property("outdated").toBool());
 
+        // Publishes a new state and waits until it arrived, so the launcher has read the files as they are now
+        auto refresh = [&] ()
+        {
+            bool progress = bridge->state()["options"].toMap()["showUpdateProgress"].toBool();
+            bridge->setOption("showUpdateProgress", !progress);
+            QTRY_COMPARE(bridge->state()["options"].toMap()["showUpdateProgress"].toBool(), !progress);
+        };
+
         // runUpdate() installed German on LIVE; now it names its game version, and a game patch brought 4.11.0
         auto live = std::filesystem::path(liveDir.path().toStdString());
         auto ini = live / "data/Localization/german_(germany)/global.ini";
         std::string installed = readFile(ini);
-        std::ofstream(ini, std::ios::binary) << "Frontend_PU_Version=Star Citizen Alpha 4.10.2 LIVE\r\n" << installed;
-        std::ofstream(live / "build_manifest.id") << "{\"Data\": {\"Branch\": \"sc-alpha-4.11.0\"}}";
-        // The next state reads the changed files
         bool progress = bridge->state()["options"].toMap()["showUpdateProgress"].toBool();
-        bridge->setOption("showUpdateProgress", !progress);
+        refresh();
+        // Two writes within one tick of the file system's clock leave the same time; the launcher must still see the change
+        auto written = std::filesystem::last_write_time(ini);
+        std::ofstream(ini, std::ios::binary) << "Frontend_PU_Version=Star Citizen Alpha 4.10.2 LIVE\r\n" << installed;
+        std::filesystem::last_write_time(ini, written);
+        std::ofstream(live / "build_manifest.id") << "{\"Data\": {\"Branch\": \"sc-alpha-4.11.0\"}}";
+        refresh();
         QTRY_VERIFY(row->property("outdated").toBool());
         // The test catalogue gives German on LIVE a notice of its own, which the row shows first
         QVERIFY(findText("Wird vorbereitet"));
 
         std::ofstream(ini, std::ios::binary) << installed;
+        std::filesystem::last_write_time(ini, written);
         std::filesystem::remove(live / "build_manifest.id");
-        bridge->setOption("showUpdateProgress", progress);
+        refresh();
         QTRY_VERIFY(!row->property("outdated").toBool());
+        bridge->setOption("showUpdateProgress", progress);
+        QTRY_COMPARE(bridge->state()["options"].toMap()["showUpdateProgress"].toBool(), progress);
     }
 
     void showsWhenTheGameCannotStart ()
