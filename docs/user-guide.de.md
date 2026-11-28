@@ -42,7 +42,16 @@ Jede Spielversion mit Ordner hat eine Zeile:
 - Die **Auswahl** legt die Übersetzung dieser Spielversion fest. *English* entfernt die Übersetzung wieder.
 - **☰** zeigt, *Was sich in … geändert hat*, wenn das Projekt der Übersetzung auf GitHub veröffentlicht (das deutsche, französische, italienische und portugiesische tun das): die letzten Releases des Projekts oder, wenn es keine hat, die Änderungen an der Übersetzungsdatei der Spielversion, das Neueste zuerst. *Neuer als deine installierte Fassung* markiert, was das nächste Update bringt. Die Texte stehen so da, wie das Projekt sie geschrieben hat. Der Launcher fragt GitHub nur, wenn du die Liste öffnest, und höchstens alle zehn Minuten; ohne Konto beantwortet GitHub nur wenige Anfragen pro Stunde.
 - **↻ Reparieren** lädt die Übersetzung erneut und schreibt ihre Zeilen in der `user.cfg` neu, z. B. wenn ein Spielupdate die Dateien ersetzt hat.
+- **⇆** (nicht bei LIVE) übernimmt die Einstellungen von LIVE, siehe unten.
 - **✎** ändert den Ordner der Spielversion.
+
+**Eine neue Testversion** (PTU, EPTU, Tech-Preview, …) startet ohne deine Einstellungen. Findet der Launcher einen solchen Ordner, der noch keine eigene Sprache, keine Spieleinstellungen und keine Tastenbelegung hat, fragt er einmal: *Einstellungen von LIVE übernehmen*. Wähle, was übernommen wird:
+
+- *Sprache: …* setzt die Übersetzung von LIVE für diese Spielversion und installiert sie sofort, wenn ihr Projekt sie für diese Spielversion anbietet.
+- *Eigene user.cfg-Zeilen*: Bildratenbegrenzung, Grafik-API und deine eigenen Zeilen aus *Spieleinstellungen …*. Der Rest der `user.cfg` dieser Spielversion bleibt, und ihre Sprachzeilen bleiben ihre eigenen.
+- *Tastenbelegung und Profil*: Tastenbelegung, Profileinstellungen, exportierte Steuerungsbelegungen und gespeicherte Charaktere.
+
+*Übernehmen* sichert zuerst die aktuellen Dateien der Spielversion (siehe *Sicherungen …*), du kannst also zurück; solange Star Citizen läuft, wird es abgelehnt. *Nein, danke* oder Schließen des Dialogs fragt für diesen Ordner nicht mehr. Wird der Ordner am Ende einer Testphase entfernt und erscheint ein neuer, fragt der Launcher wieder. Der Button **⇆** macht dasselbe jederzeit.
 
 Der große Button unten rechts installiert, was wartet. Ist *Star Citizen danach starten* an, startet er anschließend den RSI Launcher (unter Linux über das `sc-launch.sh` des LUG Helpers oder über Lutris); wartet nichts, startet er nur das Spiel.
 
