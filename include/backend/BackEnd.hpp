@@ -428,9 +428,10 @@ class BackEnd
     struct ContributorCache
     {
         std::filesystem::file_time_type modified;
+        std::uintmax_t size = 0;
         std::vector<std::string> names;
     };
-    // Header of each installed file read so far; read again only when the file changes
+    // Header of each installed file read so far; read again only when the file changes (time and size, see VersionCache)
     mutable std::map<std::filesystem::path, ContributorCache> contributorCache;
 
     // Contributors from the header of an installed copy of this translation, the first channel in display order wins
@@ -444,9 +445,11 @@ class BackEnd
             std::error_code ec;
             auto modified = std::filesystem::last_write_time(file, ec);
             if(ec) continue;
+            auto size = std::filesystem::file_size(file, ec);
+            if(ec) continue;
             auto cached = contributorCache.find(file);
-            if(cached == contributorCache.end() || cached->second.modified != modified)
-                cached = contributorCache.insert_or_assign(file, ContributorCache{modified, TranslationHeader::contributors(file)}).first;
+            if(cached == contributorCache.end() || cached->second.modified != modified || cached->second.size != size)
+                cached = contributorCache.insert_or_assign(file, ContributorCache{modified, size, TranslationHeader::contributors(file)}).first;
             if(!cached->second.names.empty()) return cached->second.names;
         }
         return {};
@@ -455,9 +458,11 @@ class BackEnd
     struct VersionCache
     {
         std::filesystem::file_time_type modified;
+        std::uintmax_t size = 0;
         std::string version;
     };
-    // Game version read from each manifest or installed translation so far; read again only when the file changes
+    // Game version read from each manifest or installed translation so far; read again only when the file changes.
+    // The size is compared too: two writes within one tick of the file system's clock leave the same time.
     mutable std::map<std::filesystem::path, VersionCache> versionCache;
 
     std::string cachedVersion (const std::filesystem::path& file, std::string (*read)(const std::filesystem::path&)) const
@@ -465,9 +470,11 @@ class BackEnd
         std::error_code ec;
         auto modified = std::filesystem::last_write_time(file, ec);
         if(ec) return {};
+        auto size = std::filesystem::file_size(file, ec);
+        if(ec) return {};
         auto cached = versionCache.find(file);
-        if(cached == versionCache.end() || cached->second.modified != modified)
-            cached = versionCache.insert_or_assign(file, VersionCache{modified, read(file)}).first;
+        if(cached == versionCache.end() || cached->second.modified != modified || cached->second.size != size)
+            cached = versionCache.insert_or_assign(file, VersionCache{modified, size, read(file)}).first;
         return cached->second.version;
     }
 
