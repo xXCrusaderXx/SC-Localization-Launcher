@@ -26,10 +26,11 @@ struct ChannelSettings
     bool notifications = false;
     // ETag of the last translation version a notification was shown for
     std::string notifiedEtag;
+    std::string textOverrides;
 };
 
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(ChannelSettings, installPath, language, installed, custom, gameSettings, managedKeys, settingsWritten,
-                                                notifications, notifiedEtag)
+                                                notifications, notifiedEtag, textOverrides)
 
 struct SettingsFile
 {

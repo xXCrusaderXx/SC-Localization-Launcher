@@ -196,11 +196,20 @@ struct Channel
     bool translationOutdated = false;
     // The window shows a desktop notification when the background check finds or installs a new translation version
     bool notifications = false;
+    // The player's own "key=value" lines for global.ini, written after every update of the translation
+    std::string textOverrides;
+    // Why the last SetTextOverrides was refused: "too long", or the line that is no "key=value" or repeats a key
+    std::string overridesError;
+    // textOverrides are not in the installed file yet; they follow with the next update of this channel
+    bool overridesPending = false;
+    // Keys of textOverrides the installed translation does not have; they were added at the end of its file
+    std::vector<std::string> appendedOverrides;
 };
 
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Channel, name, installPath, language, availableLanguages, status, notices, custom, gameSettings,
                                                 settingsChecked, ignoredSettings, settingsError, graphicsApiWaiting, gameVersion, translationVersion,
-                                                translationOutdated, notifications)
+                                                translationOutdated, notifications, textOverrides, overridesError, overridesPending,
+                                                appendedOverrides)
 
 // A desktop notification about a new translation version, for a channel with notifications on; each version is notified once
 struct Notification
