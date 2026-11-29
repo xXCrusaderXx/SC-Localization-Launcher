@@ -25,7 +25,7 @@
     </message>
     <message>
         <source>This channel has no keybindings, characters or user.cfg yet.</source>
-        <translation>Dieser Kanal hat noch keine Tastenbelegung, Charaktere oder user.cfg.</translation>
+        <translation>Diese Spielversion hat noch keine Tastenbelegung, Charaktere oder user.cfg.</translation>
     </message>
     <message>
         <source>Close Star Citizen first; the game rewrites these files.</source>
@@ -45,7 +45,7 @@
     </message>
     <message>
         <source>Keybindings, profile settings, saved characters and user.cfg of a channel, together with the launcher&apos;s settings. The newest 10 backups per channel are kept.</source>
-        <translation>Tastenbelegung, Profileinstellungen, gespeicherte Charaktere und user.cfg eines Kanals, dazu die Einstellungen des Launchers. Pro Kanal bleiben die neuesten 10 Sicherungen erhalten.</translation>
+        <translation>Tastenbelegung, Profileinstellungen, gespeicherte Charaktere und user.cfg einer Spielversion, dazu die Einstellungen des Launchers. Pro Spielversion bleiben die neuesten 10 Sicherungen erhalten.</translation>
     </message>
     <message>
         <source>Back up %1</source>
@@ -236,7 +236,7 @@
     </message>
     <message>
         <source>%1 is currently not available for this channel</source>
-        <translation>%1 ist für diesen Kanal derzeit nicht verfügbar</translation>
+        <translation>%1 ist für diese Spielversion derzeit nicht verfügbar</translation>
     </message>
     <message>
         <source>Files were changed – please repair</source>
@@ -782,7 +782,7 @@
     </message>
     <message>
         <source>Written into user.cfg of the channel, the graphics API into the game&apos;s GraphicsSettings.json. Everything else in these files stays as it is.</source>
-        <translation>Wird in die user.cfg des Kanals geschrieben, die Grafik-API in die GraphicsSettings.json des Spiels. Alles andere in diesen Dateien bleibt, wie es ist.</translation>
+        <translation>Wird in die user.cfg der Spielversion geschrieben, die Grafik-API in die GraphicsSettings.json des Spiels. Alles andere in diesen Dateien bleibt, wie es ist.</translation>
     </message>
     <message>
         <source>Graphics API</source>
@@ -962,7 +962,7 @@
     </message>
     <message>
         <source>%1 is currently not available for this channel</source>
-        <translation>%1 ist für diesen Kanal derzeit nicht verfügbar</translation>
+        <translation>%1 ist für diese Spielversion derzeit nicht verfügbar</translation>
     </message>
     <message>
         <source>Own user.cfg lines</source>
@@ -1040,7 +1040,7 @@
     </message>
     <message>
         <source>Search your drives automatically, or add the game folder of a channel in the settings.</source>
-        <translation>Durchsuche deine Laufwerke automatisch oder trage den Spielordner eines Kanals in den Einstellungen ein.</translation>
+        <translation>Durchsuche deine Laufwerke automatisch oder trage den Spielordner einer Spielversion in den Einstellungen ein.</translation>
     </message>
     <message>
         <source>Open settings</source>
@@ -1093,8 +1093,8 @@
     <message numerus="yes">
         <source>%n channel(s) need an update</source>
         <translation>
-            <numerusform>%n Kanal braucht ein Update</numerusform>
-            <numerusform>%n Kanäle brauchen ein Update</numerusform>
+            <numerusform>%n Spielversion braucht ein Update</numerusform>
+            <numerusform>%n Spielversionen brauchen ein Update</numerusform>
         </translation>
     </message>
     <message>
@@ -1356,7 +1356,7 @@
     </message>
     <message>
         <source>A desktop notification when the hourly check finds a new version of a channel&apos;s translation, or the automatic update installs it</source>
-        <translation>Eine Desktop-Benachrichtigung, wenn die stündliche Prüfung eine neue Version der Übersetzung eines Kanals findet oder die automatische Aktualisierung sie installiert</translation>
+        <translation>Eine Desktop-Benachrichtigung, wenn die stündliche Prüfung eine neue Version der Übersetzung einer Spielversion findet oder die automatische Aktualisierung sie installiert</translation>
     </message>
     <message>
         <source>Choose a game folder first</source>
@@ -1412,7 +1412,7 @@
     </message>
     <message>
         <source>Keybindings, profile settings, characters and user.cfg per channel</source>
-        <translation>Tastenbelegung, Profileinstellungen, Charaktere und user.cfg pro Kanal</translation>
+        <translation>Tastenbelegung, Profileinstellungen, Charaktere und user.cfg pro Spielversion</translation>
     </message>
     <message>
         <source>Backups …</source>
