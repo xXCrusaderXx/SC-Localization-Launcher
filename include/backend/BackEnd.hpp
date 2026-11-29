@@ -310,6 +310,17 @@ class BackEnd
                  });
     }
 
+    // How long the game watcher waits between two looks
+    static std::chrono::milliseconds watchInterval ()
+    {
+#ifdef SC_TESTING
+        // Test builds only: the tests start and end fake game processes many times
+        return std::chrono::milliseconds(250);
+#else
+        return std::chrono::seconds(2);
+#endif
+    }
+
     // Notices when the RSI Launcher or the game starts and quits, also when it was started without this launcher
     void watchGame ()
     {
@@ -326,7 +337,9 @@ class BackEnd
                              seen = now;
                              queue.post([this, now] { gameProcessChanged(now); });
                          }
-                         for(int i = 0; i < 8 && !data.shuttingDown; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(250));
+                         // Short steps, so shutting down never waits for a whole interval
+                         auto step = std::min(watchInterval(), std::chrono::milliseconds(250));
+                         for(auto waited = step; waited <= watchInterval() && !data.shuttingDown; waited += step) std::this_thread::sleep_for(step);
                      }
                  });
     }
