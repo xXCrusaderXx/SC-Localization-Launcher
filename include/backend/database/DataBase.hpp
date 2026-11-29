@@ -114,6 +114,9 @@ struct ChannelData
     std::string textOverrides;
     // Why the last SetTextOverrides was refused
     std::string overridesError;
+    // Saved: the offer to take over LIVE's settings was answered; forgotten once the folder is gone
+    bool liveSettingsAnswered = false;
+    bool liveSettingsOffer = false;
 };
 
 // What SelfUpdateManager::install() needs from a release; filled by its check() when a matching signed package exists
@@ -180,6 +183,7 @@ struct BackendData
     Protocol::Caches caches;
     Protocol::Diagnostics diagnostics;
     Protocol::Backups backups;
+    Protocol::LiveSettings liveSettings;
     std::vector<Protocol::Program> programs;
     std::vector<std::string> failedPrograms;
     std::string interfaceLanguage;
