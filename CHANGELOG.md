@@ -5,6 +5,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-29
+
+Test channels from LIVE, your own texts in the translation, and what changed in a translation update.
+
+### Added
+
+- Settings → Tools → "Channels …" lists every channel with its folder and size. "Create from LIVE" starts a new PTU, EPTU or Tech-Preview channel as a copy of LIVE, so the RSI Launcher only downloads what differs; open the RSI Launcher afterwards and let it verify the files. On Btrfs, XFS and bcachefs the copy shares LIVE's data (a reflink) and takes almost no extra space at first; the saving can shrink after game patches. On other file systems it is a normal copy, and the dialog shows its size and the free space first. "Remove …" deletes the folder of a channel you no longer play after showing its size. LIVE is never removed, and nothing is copied or deleted while Star Citizen or the RSI Launcher runs. The launcher never changes game files or uses hard links; the reflink path has not yet been tested on a real Btrfs or XFS game drive.
+- When a new PTU, EPTU or Tech-Preview folder appears, the launcher offers once to take over what you set up on LIVE: the language (installed right away), the launcher's own `user.cfg` lines and the keybindings, profile settings and characters. The channel's own files are backed up first. The new ⇆ button in a channel's row does the same at any time.
+- Settings → Translations → "Own texts …": your own `key=value` lines for single entries of a channel's translation, e.g. a shorter name or a personal fix. They are written into the installed `global.ini` after the item values and again after every translation update, and they stay on your computer: they are kept out of the log and the problem report.
+- ☰ in a channel's row shows what changed in its translation: the release notes the translation project publishes on GitHub, or the changes to the channel's file if it has no releases, with what the next update brings marked. GitHub is only asked when you open the list, without an account. Available for German, French, Italian and Portuguese (Brazil); projects that don't publish on GitHub show nothing.
+- `languages.json` entries can name their GitHub repository (`"repository": "owner/name"`); see CONTRIBUTING.md.
+
+## [1.4.0] - 2026-11-29
+
+Tools and diagnostics: programs that start with the RSI Launcher, desktop notifications, backups with the launcher's settings and more checks in the problem analysis. This release is built from the same code as 1.5.0, which follows right after it; see 1.5.0 for the rest.
+
+### Added
+
+- Settings → Tools → "Programs …": a program can start already with the RSI Launcher instead of with the game, e.g. a voice tool that should be ready before you play. "End it when the game quits" keeps working.
+- Settings → Notifications: a desktop notification when the hourly check finds a new translation version, or the automatic update installs it, chosen per channel and off by default. Each version is notified once. Without a notification service, e.g. on Windows, the tray icon shows it. The Flatpak gets `--talk-name=org.freedesktop.Notifications` for this.
+- Backups also hold the launcher's own settings (game folders, languages, options, programs). Before a restore the dialog lists which files differ from the current ones, and the launcher's settings are only restored when you switch that on. If that would start programs with the game that don't start now, their command lines are listed first, so check them, above all in a backup from someone else.
+- "Check installation …" asks the translation sources, the Star Citizen Wiki API and GitHub whether they answer over HTTPS, with the time it took (a HEAD request, nothing is downloaded), and lists game folders that look like a second or unused installation, such as a `LIVE_old` next to `LIVE`.
+- "Check installation …" on Linux checks the system limits Star Citizen needs (`vm.max_map_count`, the hard open-file limit) and shows the command to raise them, and lists GameMode and the CPU governor. The launcher only reads them and changes nothing on the system.
+- A channel row warns when its translation was made for an older game version than the installed game, e.g. "Translation for game version 4.10.2, the game is 4.11.0: new texts stay in English".
+- Settings → Tools → "Disk space and caches …" (formerly the cache cleaner) shows the disk space of each channel, the Wine prefix and the shader caches, and the free space of each drive.
+
+### Fixed
+
+- A translation file rewritten twice within a moment could keep showing the old game version and contributors, so the "older than the game" warning could be missing.
+- The German interface and user guide call a channel "Spielversion" everywhere; some texts said "Kanal".
+
 ## [1.3.0] - 2026-11-09
 
 The launcher runs on Windows.
@@ -212,7 +243,9 @@ First release as *SC Localization Launcher*.
 - When switching languages, the previous language's folder is removed only after the new download succeeded.
 - Only one launcher runs at a time; starting it again brings the open window to the front instead of running two launchers that write the same settings and game folders.
 
-[Unreleased]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.0.0...v1.1.1
