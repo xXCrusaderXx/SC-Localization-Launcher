@@ -3523,13 +3523,9 @@ class BackendTest : public QObject
         QCOMPARE(QByteArray::fromStdString(readFile(ini)), TRANSLATION);
     }
 
-    // Not a zombie: a process that ended may wait for a parent that never reaps it, e.g. in a container
-    static bool processRuns (qint64 pid)
-    {
-        std::string stat = readFile("/proc/" + std::to_string(pid) + "/stat");
-        auto end = stat.rfind(')');
-        return end != std::string::npos && end + 2 < stat.size() && stat[end + 2] != 'Z' && stat[end + 2] != 'X';
-    }
+    // Not a zombie: a process that ended may wait for a parent that never reaps it, e.g. in a container.
+    // Reading /proc of a process that ends meanwhile fails with ESRCH, which the launcher's reader tolerates.
+    static bool processRuns (qint64 pid) { return Platform::processRuns(pid); }
 
     void offersTheSetupOnlyOnTheFirstStart ()
     {
