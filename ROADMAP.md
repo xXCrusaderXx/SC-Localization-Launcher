@@ -20,6 +20,8 @@ Each phase is a GitHub [milestone](https://github.com/xXCrusaderXx/SC-Localizati
 | **1.3.0** | Windows | The launcher runs on Windows: it finds the game and the RSI Launcher, sees when they run, starts the game, and each release has a Windows build ([#176](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/176)). |
 | **1.4.0** | Tools & diagnostics | Programs that start with the RSI Launcher ([#140](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/140)). Server reachability and duplicate installations in the problem analysis ([#141](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/141)). Backups with the launcher's settings and a comparison before restoring ([#142](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/142)). Desktop notifications per channel ([#143](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/143)). Linux system limits for Star Citizen in the problem analysis ([#165](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/165)). A warning when the translation is older than the game version ([#166](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/166)). Disk space per channel ([#171](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/171)). |
 | **1.5.0** | Channels & translations | Create a channel from LIVE and remove unused ones ([#175](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/175)). Take over settings from LIVE for a new PTU or EPTU channel ([#169](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/169)). Own text overrides applied after every translation update ([#167](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/167)). What changed in a translation update ([#168](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/168)). |
+| **1.6.0** | Accessibility | Every control can be reached and used with the keyboard, with a visible focus. Controls carry names and roles for screen readers (Orca), checked in the GUI test where possible ([#173](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/173)). |
+| **1.7.0** | Game launch options | Start the game with MangoHud or inside gamescope, with a few common options, for the launch methods the launcher supports today: the LUG Helper's `sc-launch.sh` and Lutris ([#170](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/170)). Heroic, Bottles and Steam follow with [#145](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/145). |
 
 Later phases are open; new releases are added below the last one. (1.1.0 was published by mistake with the code of 1.0.0; the statistics phase shipped as 1.1.1.)
 
@@ -34,6 +36,7 @@ Planned, but something must be found out before work can start. These items have
 | More game languages, e.g. Spanish, Polish, Japanese ([#12](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/12)) | Translation projects that publish their files over HTTPS under a licence that allows it |
 | How much space a reflinked channel copy keeps after a game patch ([#174](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/174)) | A measurement on a Btrfs or XFS game partition before and after the RSI Launcher patches a reflinked PTU copy; the steps are in the issue |
 | More launch methods: Heroic, Bottles, Steam with Proton ([#145](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/145)) | A test installation per launcher: start command, prefix location, how to see that the game runs |
+| Interface translations through a translation platform ([#172](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/172)) | Which platform (e.g. hosted Weblate for open source, Codeberg Translate) and how its commits reach the repository with a DCO sign-off |
 
 ## Open ideas
 
@@ -41,9 +44,6 @@ Unscheduled, not planned yet. A maintainer moves an idea into a release or into 
 
 - An in-game overlay (location, ship, mission). Hard on Linux and Wayland.
 - Editing joystick curves and key bindings from the launcher.
-- Start MangoHud or gamescope with the game ([#170](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/170)).
-- Interface translations through a translation platform ([#172](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/172)).
-- Keyboard use and screen reader support ([#173](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/173)).
 
 Add ideas through a [roadmap proposal](https://github.com/xXCrusaderXx/SC-Localization-Launcher/issues/new?template=roadmap_proposal.yml).
 
