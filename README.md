@@ -43,6 +43,7 @@ New here? The [user guide](docs/user-guide.md) ([Deutsch](docs/user-guide.de.md)
 - Statistics from the game's `Game.log` (Settings → Tools → "Statistics …"): play time, game starts, crashes, ships flown, quantum jumps, missions and more, and a dashboard with chosen tiles on the main window.
 - System information as the game saw it (Settings → Help → "System information …"), with the game's CPU and GPU performance index per start.
 - Streamer mode hides your user name and home folder in the paths the launcher shows.
+- Works with the keyboard alone (Tab, Space or Enter, Esc) with a visible focus, and every button has a name for screen readers such as Orca.
 - The interface is available in English, German, French, Spanish, Italian, Polish, Dutch and Portuguese, following the system language or the choice in the settings, with a light or dark theme.
 
 More is planned; see the [roadmap](ROADMAP.md).

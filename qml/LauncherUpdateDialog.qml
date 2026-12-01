@@ -54,6 +54,8 @@ Popup {
     width: 520
     height: Math.min(implicitHeight, 440)
     modal: true
+    // Takes the keyboard focus, so Tab stays in the dialog and Esc closes it
+    focus: true
     padding: 24
 
     background: Rectangle {
@@ -85,6 +87,7 @@ Popup {
 
             IconButton {
                 glyph: "✕"
+                text: qsTr("Close")
                 onClicked: dialog.close()
             }
         }
@@ -148,17 +151,29 @@ Popup {
             visible: dialog.status === "available" && (dialog.selfUpdate.notes || "") !== ""
             clip: true
 
-            Text {
+            // Read-only text area: Tab reaches it, the arrow keys scroll it, and screen readers can read it
+            TextArea {
                 id: notes
 
                 width: dialog.availableWidth
                 text: dialog.selfUpdate.notes || ""
-                textFormat: Text.MarkdownText
-                wrapMode: Text.Wrap
+                textFormat: TextEdit.MarkdownText
+                readOnly: true
+                wrapMode: TextEdit.Wrap
+                padding: 0
+                background: null
                 color: Theme.muted
-                linkColor: Theme.accent
+                selectionColor: Theme.accent
                 font.pixelSize: 12
+                activeFocusOnTab: true
+                Accessible.name: qsTr("Release notes")
+                Keys.onTabPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
+                Keys.onBacktabPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
                 onLinkActivated: link => Qt.openUrlExternally(link)
+
+                HoverHandler {
+                    cursorShape: notes.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.IBeamCursor
+                }
             }
         }
 

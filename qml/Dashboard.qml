@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Tiles on the main window with values from the play statistics; which ones and their order come from the settings
@@ -111,21 +112,9 @@ ColumnLayout {
             Layout.fillWidth: true
         }
 
-        Text {
+        LinkButton {
             text: qsTr("Customize …")
-            color: customizeMouse.containsMouse ? Theme.text : Theme.accent
-            font.pixelSize: 11
-            font.bold: true
-
-            MouseArea {
-                id: customizeMouse
-
-                anchors.fill: parent
-                anchors.margins: -6
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: dashboard.customizeRequested()
-            }
+            onClicked: dashboard.customizeRequested()
         }
     }
 
@@ -146,25 +135,45 @@ ColumnLayout {
         Repeater {
             model: dashboard.shownTiles
 
-            Rectangle {
+            // The whole statistics are one click away
+            AbstractButton {
+                id: tile
+
                 required property string modelData
 
                 objectName: "dashboardTile_" + modelData
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 implicitHeight: 62
-                radius: 10
-                color: tileMouse.containsMouse ? Theme.panelHover : Theme.panel
-                border.color: Theme.border
+                padding: 10
+                hoverEnabled: true
+                focusPolicy: Qt.StrongFocus
+                text: dashboard.labelOf(modelData) + ": " + dashboard.valueOf(modelData) + (dashboard.detailOf(modelData) ? ", " + dashboard.detailOf(modelData) : "")
+                Accessible.description: qsTr("Opens the statistics")
+                Keys.onReturnPressed: click()
+                Keys.onEnterPressed: click()
+                onClicked: dashboard.statisticsRequested()
 
-                Column {
-                    anchors.fill: parent
-                    anchors.margins: 10
+                HoverHandler {
+                    cursorShape: Qt.PointingHandCursor
+                }
+
+                background: Rectangle {
+                    radius: 10
+                    color: tile.hovered ? Theme.panelHover : Theme.panel
+                    border.color: Theme.border
+                }
+
+                FocusRing {
+                    radius: 13
+                }
+
+                contentItem: Column {
                     spacing: 1
 
                     Text {
                         width: parent.width
-                        text: dashboard.valueOf(modelData)
+                        text: dashboard.valueOf(tile.modelData)
                         color: Theme.text
                         font.pixelSize: 16
                         font.bold: true
@@ -173,21 +182,11 @@ ColumnLayout {
 
                     Text {
                         width: parent.width
-                        text: dashboard.labelOf(modelData) + (dashboard.detailOf(modelData) ? " · " + dashboard.detailOf(modelData) : "")
+                        text: dashboard.labelOf(tile.modelData) + (dashboard.detailOf(tile.modelData) ? " · " + dashboard.detailOf(tile.modelData) : "")
                         color: Theme.muted
                         font.pixelSize: 11
                         elide: Text.ElideRight
                     }
-                }
-
-                // The whole statistics are one click away
-                MouseArea {
-                    id: tileMouse
-
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: dashboard.statisticsRequested()
                 }
             }
         }

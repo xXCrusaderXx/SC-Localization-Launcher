@@ -95,6 +95,8 @@ Popup {
     width: 640
     height: Math.min(implicitHeight, 600)
     modal: true
+    // Takes the keyboard focus, so Tab stays in the dialog and Esc closes it
+    focus: true
     padding: 24
 
     // A new scan starts with the game's own caches chosen
@@ -133,6 +135,7 @@ Popup {
 
             IconButton {
                 glyph: "✕"
+                text: qsTr("Close")
                 onClicked: dialog.close()
             }
         }

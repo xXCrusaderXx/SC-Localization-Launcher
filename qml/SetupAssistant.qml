@@ -161,7 +161,10 @@ Popup {
                 }
 
                 ComboBox {
+                    id: translationBox
+
                     objectName: "setupTranslationBox"
+                    Accessible.name: qsTr("Choose a translation")
                     Layout.preferredWidth: 260
                     visible: assistant.translations.length > 0
                     model: assistant.translations.map(l => l.name)
@@ -179,7 +182,7 @@ Popup {
                         implicitHeight: 32
                         radius: 8
                         color: Theme.inputBackground
-                        border.color: Theme.border
+                        border.color: translationBox.visualFocus ? Theme.accent : Theme.border
                     }
                 }
 

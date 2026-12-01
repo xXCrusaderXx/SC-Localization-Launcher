@@ -12,6 +12,7 @@ ComboBox {
     readonly property var codes: [""].concat(backend.interfaceLanguages.map(l => l.code))
 
     implicitWidth: 220
+    Accessible.name: qsTr("Language of the launcher")
     model: [qsTr("Automatic (system language)")].concat(backend.interfaceLanguages.map(l => l.name))
     currentIndex: Math.max(0, codes.indexOf(current))
     onActivated: index => backend.setInterfaceLanguage(codes[index])
@@ -27,6 +28,6 @@ ComboBox {
         implicitHeight: 32
         radius: 8
         color: Theme.inputBackground
-        border.color: Theme.border
+        border.color: control.visualFocus ? Theme.accent : Theme.border
     }
 }

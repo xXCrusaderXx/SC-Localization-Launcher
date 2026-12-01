@@ -56,7 +56,8 @@ Popup {
         implicitHeight: 36
         radius: 8
         color: Theme.inputBackground
-        border.color: Theme.border
+        // The field it belongs to has the keyboard focus
+        border.color: parent && parent.activeFocus ? Theme.accent : Theme.border
     }
 
     background: Rectangle {
@@ -87,6 +88,7 @@ Popup {
 
             IconButton {
                 glyph: "✕"
+                text: qsTr("Close")
                 onClicked: dialog.close()
             }
         }
@@ -128,6 +130,7 @@ Popup {
                             TextField {
                                 Layout.fillWidth: true
                                 objectName: "programCommand" + index
+                                Accessible.name: qsTr("Command")
                                 text: modelData.command
                                 // Commands may hold paths with the user name; shown while being edited
                                 echoMode: Theme.streamerMode ? TextInput.PasswordEchoOnEdit : TextInput.Normal
@@ -144,6 +147,7 @@ Popup {
 
                             IconButton {
                                 glyph: "−"
+                                text: qsTr("Remove this program")
                                 onClicked: dialog.rows = dialog.rows.filter((_, i) => i !== index)
                             }
                         }

@@ -57,7 +57,8 @@ Popup {
         implicitHeight: 36
         radius: 8
         color: Theme.inputBackground
-        border.color: Theme.border
+        // The field it belongs to has the keyboard focus
+        border.color: parent && parent.activeFocus ? Theme.accent : Theme.border
     }
 
     contentItem: ColumnLayout {
@@ -97,6 +98,7 @@ Popup {
             id: urlField
 
             objectName: "customSourceUrl"
+            Accessible.name: qsTr("Address (HTTPS)")
             Layout.fillWidth: true
             placeholderText: "https://…/global.ini"
             placeholderTextColor: Theme.disabled
@@ -118,6 +120,7 @@ Popup {
         ComboBox {
             id: folderBox
 
+            Accessible.name: qsTr("Language folder in the game")
             Layout.fillWidth: true
             editable: true
             model: dialog.folders
@@ -131,7 +134,14 @@ Popup {
             palette.highlight: Theme.accent
             palette.highlightedText: "white"
             background: Field {
-                border.color: !dialog.folderValid ? Theme.danger : Theme.border
+                border.color: !dialog.folderValid ? Theme.danger : folderBox.activeFocus ? Theme.accent : Theme.border
+            }
+
+            // The editor inside takes the keyboard focus, so screen readers ask it for the name
+            Binding {
+                target: folderBox.contentItem
+                property: "Accessible.name"
+                value: folderBox.Accessible.name
             }
         }
 

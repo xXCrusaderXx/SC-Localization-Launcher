@@ -59,6 +59,8 @@ Solange Star Citizen läuft, werden Übersetzungen nie verändert. Ein wartendes
 
 Das **Dashboard** unter den Zeilen zeigt Kacheln wie Spielzeit, zuletzt gespielt, Lieblingsschiff und freien Speicher, aus den Logs des Spiels. *Anpassen …* wählt bis zu acht Kacheln und ihre Reihenfolge.
 
+**Tastatur und Screenreader.** Tab und Umschalt+Tab wandern durch alle Buttons, Auswahllisten, Schalter und Felder; ein Rahmen zeigt, wo der Fokus gerade ist. Leertaste oder Enter löst aus, Esc schließt die Einstellungen oder einen Dialog. Solange die Einstellungen oder ein Dialog offen sind, bleibt Tab darin. Buttons, die nur ein Symbol zeigen (⚙, ☰, ↻, ⇆, ✎, ✕ …), haben einen Namen, den Screenreader wie Orca vorlesen und den die Maus als Tooltip zeigt, wenn sie darauf ruht. Links in Versionshinweisen lassen sich noch nicht mit der Tastatur öffnen.
+
 ## Sprachen
 
 **Übersetzungen des Spiels** stammen von Community-Projekten: Deutsch, Deutsch (vollständig) und Schweizerdeutsch von [StarCitizen-Deutsch-INI](https://github.com/rjcncpt/StarCitizen-Deutsch-INI), Französisch, Italienisch und Portugiesisch (Brasilien) von [StarCitizen-Localization](https://github.com/Dymerz/StarCitizen-Localization). Einstellungen → Übersetzungen nennt Projekt, Autoren und Lizenz. Nennt die installierte Datei ihre Mitwirkenden, wie die französische, listet *Mitwirkende (…)* unter dem Credit sie auf. Falsche oder fehlende Texte meldest du dort, nicht beim Launcher.

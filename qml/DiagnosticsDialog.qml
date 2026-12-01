@@ -114,6 +114,8 @@ Popup {
     width: 640
     height: Math.min(implicitHeight, 500)
     modal: true
+    // Takes the keyboard focus, so Tab stays in the dialog and Esc closes it
+    focus: true
     padding: 24
 
     background: Rectangle {
@@ -144,6 +146,7 @@ Popup {
 
             IconButton {
                 glyph: "✕"
+                text: qsTr("Close")
                 onClicked: dialog.close()
             }
         }

@@ -147,6 +147,7 @@ Rectangle {
 
         LanguagePicker {
             visible: row.pathSet
+            Accessible.name: qsTr("Translation for %1").arg(row.channel.name || "")
             enabled: !row.locked
             languages: row.options
             currentCode: row.channel.language || ""
@@ -154,31 +155,13 @@ Rectangle {
         }
 
         // Shown as a pill when no path is set, as a small edit button otherwise
-        Rectangle {
+        PillButton {
             visible: !row.pathSet
-            implicitWidth: choosePathLabel.implicitWidth + 24
             implicitHeight: 30
-            radius: 15
-            color: choosePathMouse.containsMouse ? Theme.hover : "transparent"
-            border.color: Theme.accent
-
-            Text {
-                id: choosePathLabel
-                anchors.centerIn: parent
-                text: qsTr("Choose folder")
-                color: Theme.accent
-                font.pixelSize: 12
-                font.bold: true
-            }
-
-            MouseArea {
-                id: choosePathMouse
-                anchors.fill: parent
-                hoverEnabled: true
-                enabled: !row.locked
-                cursorShape: Qt.PointingHandCursor
-                onClicked: row.pathRequested()
-            }
+            enabled: !row.locked
+            text: qsTr("Choose folder")
+            Accessible.name: qsTr("Choose the folder of %1").arg(row.channel.name || "")
+            onClicked: row.pathRequested()
         }
 
         // Releases or commits of the translation project; asked from GitHub only when clicked
@@ -186,7 +169,7 @@ Rectangle {
             objectName: "changesButton"
             visible: row.pathSet && row.repository !== ""
             glyph: "☰"
-            Accessible.name: qsTr("What changed")
+            text: qsTr("What changed")
             onClicked: row.changesRequested()
         }
 
@@ -195,7 +178,7 @@ Rectangle {
             objectName: "repairButton"
             visible: row.pathSet
             glyph: "↻"
-            Accessible.name: qsTr("Repair")
+            text: qsTr("Repair")
             onClicked: if (!row.locked)
                 row.repairRequested()
         }
@@ -205,7 +188,7 @@ Rectangle {
             objectName: "liveSettingsButton"
             visible: row.pathSet && row.liveSet && row.channel.name !== "LIVE"
             glyph: "⇆"
-            Accessible.name: qsTr("Take over settings from LIVE")
+            text: qsTr("Take over settings from LIVE")
             onClicked: if (!row.locked)
                 row.liveSettingsRequested()
         }
@@ -213,6 +196,7 @@ Rectangle {
         IconButton {
             visible: row.pathSet
             glyph: "✎"
+            text: qsTr("Choose the folder of %1").arg(row.channel.name || "")
             onClicked: if (!row.locked)
                 row.pathRequested()
         }

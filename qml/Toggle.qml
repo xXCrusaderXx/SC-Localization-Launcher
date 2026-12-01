@@ -25,6 +25,12 @@ Switch {
         color: control.checked ? Theme.accent : Theme.inputBackground
         border.color: Theme.border
 
+        // On the switch, not around its texts
+        FocusRing {
+            visible: control.visualFocus
+            radius: 14
+        }
+
         Behavior on color {
             ColorAnimation {
                 duration: 150

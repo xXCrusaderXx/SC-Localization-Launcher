@@ -59,6 +59,8 @@ While Star Citizen runs, translations are never changed. A waiting update follow
 
 The **dashboard** below the rows shows tiles such as play time, last played, favourite ship and free space, from the game's own logs. *Customize …* chooses up to eight tiles and their order.
 
+**Keyboard and screen readers.** Tab and Shift+Tab move through every button, drop-down, switch and field, with an outline around the one that has the focus. Space or Enter uses it, and Esc closes the settings or a dialog. While the settings or a dialog are open, Tab stays inside them. Buttons that only show a symbol (⚙, ☰, ↻, ⇆, ✎, ✕ …) have a name that screen readers such as Orca read out, and show it as a tooltip when the mouse rests on them. Links inside release notes cannot be opened with the keyboard yet.
+
 ## Languages
 
 **Game translations** come from community projects: German, German (full) and Swiss German from [StarCitizen-Deutsch-INI](https://github.com/rjcncpt/StarCitizen-Deutsch-INI), French, Italian and Portuguese (Brazil) from [StarCitizen-Localization](https://github.com/Dymerz/StarCitizen-Localization). Settings → Translations names the project, the authors and the licence of each. If the installed file names its contributors, as the French one does, *Contributors (…)* below the credit lists them. Report wrong or missing texts to that project, not to the launcher.

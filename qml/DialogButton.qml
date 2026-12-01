@@ -9,6 +9,8 @@ Button {
     leftPadding: 16
     rightPadding: 16
     opacity: enabled ? 1 : 0.5
+    Keys.onReturnPressed: click()
+    Keys.onEnterPressed: click()
 
     contentItem: Text {
         text: button.text
@@ -37,5 +39,9 @@ Button {
                 color: Theme.accent2
             }
         }
+    }
+
+    FocusRing {
+        radius: button.height / 2 + 3
     }
 }

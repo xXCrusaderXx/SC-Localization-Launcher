@@ -48,12 +48,14 @@ Rectangle {
         IconButton {
             visible: row.path !== ""
             glyph: "↗"
+            text: qsTr("%1: open folder").arg(row.label)
             onClicked: Qt.openUrlExternally(backend.fromLocalFile(row.path))
         }
 
         IconButton {
             visible: row.editable
             glyph: "✎"
+            text: qsTr("%1: choose folder").arg(row.label)
             onClicked: if (!row.locked)
                 row.changeRequested()
         }
