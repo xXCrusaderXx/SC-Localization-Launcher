@@ -40,6 +40,8 @@ Popup {
     width: 560
     height: Math.min(implicitHeight, 500)
     modal: true
+    // Takes the keyboard focus, so Tab stays in the dialog and Esc closes it
+    focus: true
     padding: 24
     onOpened: load()
     onChannelNameChanged: load()
@@ -48,7 +50,8 @@ Popup {
         implicitHeight: 36
         radius: 8
         color: Theme.inputBackground
-        border.color: Theme.border
+        // The field it belongs to has the keyboard focus
+        border.color: parent && parent.activeFocus ? Theme.accent : Theme.border
     }
 
     background: Rectangle {
@@ -79,6 +82,7 @@ Popup {
 
             IconButton {
                 glyph: "✕"
+                text: qsTr("Close")
                 onClicked: dialog.close()
             }
         }
@@ -94,6 +98,7 @@ Popup {
         ComboBox {
             id: channelBox
 
+            Accessible.name: qsTr("Channel")
             Layout.fillWidth: true
             visible: dialog.channels.length > 1
             model: dialog.channels.map(c => c.name)
@@ -118,6 +123,10 @@ Popup {
                 id: linesField
 
                 objectName: "textOverridesLines"
+                Accessible.name: qsTr("Own texts")
+                // Tab leaves the field instead of typing a tab, which the files do not need
+                Keys.onTabPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
+                Keys.onBacktabPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
                 placeholderText: "key=value"
                 placeholderTextColor: Theme.disabled
                 color: Theme.text

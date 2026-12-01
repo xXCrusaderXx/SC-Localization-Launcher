@@ -1,3 +1,4 @@
+#include <QAccessible>
 #include <QDir>
 #include <QFile>
 #include <QQmlApplicationEngine>
@@ -70,7 +71,9 @@ class GuiTest : public QObject
         std::function<QQuickItem*(QQuickItem*)> walk = [&] (QQuickItem* item) -> QQuickItem*
         {
             if(!item->isVisible()) return nullptr;
-            if(QString(item->metaObject()->className()).startsWith("QQuickText") && item->property("text").toString() == text) return item;
+            // Also QML types built on them, e.g. LinkText
+            bool isText = item->inherits("QQuickText") || item->inherits("QQuickTextEdit") || item->inherits("QQuickTextInput");
+            if(isText && item->property("text").toString() == text) return item;
             for(auto* child : item->childItems())
                 if(auto* found = walk(child)) return found;
             return nullptr;
@@ -124,6 +127,47 @@ class GuiTest : public QObject
         return item;
     }
 
+    // What a keyboard or screen reader user cannot use below `root`: controls without an accessible name or out of
+    // reach of Tab, and mouse areas with a pointing hand, which only a mouse can click
+    QStringList keyboardProblems (QQuickItem* root) const
+    {
+        QStringList problems;
+        std::function<void(QQuickItem*)> walk = [&] (QQuickItem* item)
+        {
+            if(!item->isVisible()) return;
+            QString where = QString("%1 \"%2\" in %3").arg(item->metaObject()->className(), item->objectName(), root->metaObject()->className());
+            bool control = item->inherits("QQuickAbstractButton") || item->inherits("QQuickComboBox") || item->inherits("QQuickTextField") ||
+                           item->inherits("QQuickTextArea");
+            if(control && item->isEnabled())
+            {
+                QAccessibleInterface* accessible = QAccessible::queryAccessibleInterface(item);
+                QString name = accessible ? accessible->text(QAccessible::Name).trimmed() : QString();
+                if(name.isEmpty()) problems << where + " has no accessible name (text: " + item->property("text").toString() + ")";
+                if(!item->activeFocusOnTab()) problems << where + " (" + name + ") cannot be reached with Tab";
+            }
+            if(item->inherits("QQuickMouseArea") && item->isEnabled() && item->cursor().shape() == Qt::PointingHandCursor)
+                problems << where + " can only be clicked with the mouse";
+            for(auto* child : item->childItems()) walk(child);
+        };
+        walk(root);
+        return problems;
+    }
+
+    // Inside the visible part of the scrolled area it is in, if any
+    static bool scrolledIntoView (QQuickItem* item)
+    {
+        for(QQuickItem* view = item->parentItem(); view; view = view->parentItem())
+        {
+            if(!view->inherits("QQuickFlickable")) continue;
+            QRectF rect = item->mapRectToItem(view, item->boundingRect());
+            return rect.height() > view->height() || (rect.top() >= -1 && rect.bottom() <= view->height() + 1);
+        }
+        return true;
+    }
+
+    // The item a popup shows, with its header and buttons
+    static QQuickItem* popupItem (QObject* dialog) { return dialog->property("contentItem").value<QQuickItem*>()->parentItem(); }
+
    private slots:
     void initTestCase ()
     {
@@ -154,6 +198,8 @@ class GuiTest : public QObject
         nlohmann::json releases = nlohmann::json::array({{{"tag_name", "v0.6.0"}, {"body", "- Notes of this version"}}});
         server.setFile("/releases", QByteArray::fromStdString(releases.dump()));
 
+        // As with a screen reader running: controls fill in their accessible names
+        QAccessible::setActive(true);
         bridge = std::make_unique<BackendBridge>();
         engine = std::make_unique<QQmlApplicationEngine>();
         engine->rootContext()->setContextProperty("backend", bridge.get());
@@ -1273,6 +1319,107 @@ class GuiTest : public QObject
         QTRY_VERIFY(!panel->property("visible").toBool());
         bridge->setInstallPath("LIVE", QUrl::fromLocalFile(liveDir.path()));
         QTRY_COMPARE(channel("LIVE")["installPath"].toString(), liveDir.path());
+    }
+    void everyControlHasANameAndTheKeyboard ()
+    {
+        QStringList problems = keyboardProblems(window->contentItem());
+
+        auto* panel = engine->rootObjects().first()->findChild<QQuickItem*>("settingsPanel");
+        panel->setProperty("open", true);
+        QTRY_VERIFY(panel->isVisible());
+        problems << keyboardProblems(panel);
+        panel->setProperty("open", false);
+        QTRY_VERIFY(!panel->isVisible());
+
+        for(const char* name : {"launcherUpdateDialog", "customSourceDialog", "whatsNewDialog", "cacheDialog", "channelsDialog", "diagnosticsDialog",
+                                "backupDialog", "gameSettingsDialog", "textOverridesDialog", "programsDialog", "setupAssistant", "statisticsDialog",
+                                "dashboardDialog", "systemInfoDialog", "translationChangesDialog", "liveSettingsDialog"})
+        {
+            auto* dialog = engine->rootObjects().first()->findChild<QObject*>(name);
+            QVERIFY2(dialog, name);
+            QMetaObject::invokeMethod(dialog, "open");
+            QTRY_VERIFY2(dialog->property("opened").toBool(), name);
+            problems << keyboardProblems(popupItem(dialog));
+            QMetaObject::invokeMethod(dialog, "close");
+            QTRY_VERIFY2(!dialog->property("visible").toBool(), name);
+        }
+        QVERIFY2(problems.isEmpty(), qPrintable("\n" + problems.join("\n")));
+    }
+
+    void worksWithTheKeyboardAlone ()
+    {
+        auto* settingsButton = engine->rootObjects().first()->findChild<QQuickItem*>("settingsButton");
+        auto* updateButton = engine->rootObjects().first()->findChild<QQuickItem*>("updateButton");
+        QVERIFY(settingsButton && updateButton);
+        QTRY_VERIFY(updateButton->isEnabled());
+        // Keyboard focus only reaches an active window
+        window->requestActivate();
+        QVERIFY(QTest::qWaitForWindowActive(window));
+
+        // Tab goes through the header, the channels and the footer and comes back to where it started
+        // Closing the settings in an earlier test left the focus there, as if by mouse
+        updateButton->forceActiveFocus();
+        settingsButton->forceActiveFocus(Qt::TabFocusReason);
+        QVERIFY(settingsButton->property("visualFocus").toBool());
+        QSet<QQuickItem*> reached{settingsButton};
+        bool backAtStart = false;
+        for(int i = 0; i < 100 && !backAtStart; ++i)
+        {
+            QTest::keyClick(window, Qt::Key_Tab);
+            QVERIFY(window->activeFocusItem());
+            backAtStart = window->activeFocusItem() == settingsButton;
+            reached.insert(window->activeFocusItem());
+        }
+        QVERIFY(backAtStart);
+        QVERIFY(reached.contains(updateButton));
+        QVERIFY(std::any_of(reached.begin(), reached.end(), [] (QQuickItem* item) { return item->inherits("QQuickComboBox"); }));
+        QVERIFY(std::any_of(reached.begin(), reached.end(), [] (QQuickItem* item) { return item->objectName().startsWith("dashboardTile_"); }));
+
+        // Space on the settings button opens the settings with the focus in them, and Tab stays there
+        auto* panel = engine->rootObjects().first()->findChild<QQuickItem*>("settingsPanel");
+        QTest::keyClick(window, Qt::Key_Space);
+        QTRY_VERIFY(panel->property("open").toBool());
+        QVERIFY(panel->isAncestorOf(window->activeFocusItem()));
+        for(int i = 0; i < 60; ++i)
+        {
+            QTest::keyClick(window, Qt::Key_Tab);
+            QVERIFY2(panel->isAncestorOf(window->activeFocusItem()), qPrintable(QString("Tab %1 left the settings").arg(i + 1)));
+            QVERIFY2(scrolledIntoView(window->activeFocusItem()), qPrintable(QString("Tab %1 is out of view").arg(i + 1)));
+        }
+        // Esc closes them and gives the focus back
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTRY_VERIFY(!panel->property("open").toBool());
+        QCOMPARE(window->activeFocusItem(), settingsButton);
+
+        // Enter opens a dialog from the dashboard; Tab stays in it, and Esc closes it
+        QQuickItem* customize = findButton("Customize …");
+        QVERIFY(customize);
+        customize->forceActiveFocus(Qt::TabFocusReason);
+        QTest::keyClick(window, Qt::Key_Return);
+        auto* dialog = engine->rootObjects().first()->findChild<QObject*>("dashboardDialog");
+        QTRY_VERIFY(dialog->property("opened").toBool());
+        for(int i = 0; i < 30; ++i)
+        {
+            QTest::keyClick(window, Qt::Key_Tab);
+            QVERIFY2(popupItem(dialog)->isAncestorOf(window->activeFocusItem()), qPrintable(QString("Tab %1 left the dialog").arg(i + 1)));
+        }
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTRY_VERIFY(!dialog->property("visible").toBool());
+        QCOMPARE(window->activeFocusItem(), customize);
+
+        // Tab leaves a multi-line field instead of typing a tab
+        dialog = engine->rootObjects().first()->findChild<QObject*>("textOverridesDialog");
+        QMetaObject::invokeMethod(dialog, "open");
+        QTRY_VERIFY(dialog->property("opened").toBool());
+        auto* lines = dialog->findChild<QQuickItem*>("textOverridesLines");
+        QVERIFY(lines);
+        lines->forceActiveFocus(Qt::TabFocusReason);
+        QString before = lines->property("text").toString();
+        QTest::keyClick(window, Qt::Key_Tab);
+        QCOMPARE(lines->property("text").toString(), before);
+        QVERIFY(window->activeFocusItem() != lines);
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTRY_VERIFY(!dialog->property("visible").toBool());
     }
 };
 

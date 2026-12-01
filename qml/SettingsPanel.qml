@@ -43,6 +43,11 @@ Item {
         })
 
     // Credits come from languages.json on the internet; inside StyledText they must not be read as markup
+    // Called when the panel opens; Tab goes on from its close button
+    function takeFocus() {
+        closeButton.forceActiveFocus();
+    }
+
     function escapeHtml(text) {
         return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -112,7 +117,10 @@ Item {
             }
 
             IconButton {
+                id: closeButton
+
                 glyph: "✕"
+                text: qsTr("Close")
                 onClicked: panel.open = false
             }
         }
@@ -184,10 +192,13 @@ Item {
                         }
 
                         ComboBox {
+                            id: themeBox
+
                             // Values of State.theme, in the order of the list
                             readonly property var themes: ["", "dark", "light"]
 
                             objectName: "themeBox"
+                            Accessible.name: qsTr("Appearance")
                             Layout.preferredWidth: 220
                             model: [qsTr("Like the system"), qsTr("Dark"), qsTr("Light")]
                             currentIndex: Math.max(0, themes.indexOf(panel.appState.theme || ""))
@@ -204,7 +215,7 @@ Item {
                                 implicitHeight: 32
                                 radius: 8
                                 color: Theme.inputBackground
-                                border.color: Theme.border
+                                border.color: themeBox.visualFocus ? Theme.accent : Theme.border
                             }
                         }
                     }
@@ -296,22 +307,11 @@ Item {
                         Layout.fillWidth: true
                     }
 
-                    Text {
+                    LinkButton {
                         Layout.topMargin: 8
                         text: panel.searchBusy ? qsTr("Searching …") : qsTr("Search automatically")
-                        color: searchMouse.containsMouse ? Theme.text : Theme.accent
-                        font.pixelSize: 11
-                        font.bold: true
-
-                        MouseArea {
-                            id: searchMouse
-                            anchors.fill: parent
-                            anchors.margins: -6
-                            hoverEnabled: true
-                            enabled: !panel.searchBusy && !panel.locked
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: backend.autoSearch()
-                        }
+                        enabled: !panel.searchBusy && !panel.locked
+                        onClicked: backend.autoSearch()
                     }
                 }
 
@@ -427,22 +427,18 @@ Item {
                                     font.bold: true
                                 }
 
-                                Text {
+                                LinkText {
                                     width: parent.width
                                     text: qsTr("%1 by %2").arg("<a href=\"%1\">%2</a>".arg(panel.escapeHtml(modelData.credit.url)).arg(panel.escapeHtml(modelData.credit.project))).arg(panel.escapeHtml(modelData.credit.authors))
-                                    textFormat: Text.StyledText
-                                    linkColor: Theme.accent
                                     color: Theme.muted
                                     font.pixelSize: 11
                                     wrapMode: Text.Wrap
                                     onLinkActivated: link => Qt.openUrlExternally(link)
                                 }
 
-                                Text {
+                                LinkText {
                                     width: parent.width
                                     text: modelData.credit.licenseUrl ? qsTr("License: %1").arg("<a href=\"%1\">%2</a>".arg(panel.escapeHtml(modelData.credit.licenseUrl)).arg(panel.escapeHtml(modelData.credit.license))) : qsTr("License: %1").arg(panel.escapeHtml(modelData.credit.license))
-                                    textFormat: Text.StyledText
-                                    linkColor: Theme.accent
                                     color: Theme.muted
                                     font.pixelSize: 11
                                     onLinkActivated: link => Qt.openUrlExternally(link)

@@ -41,6 +41,8 @@ Popup {
     width: 560
     height: Math.min(implicitHeight, 520)
     modal: true
+    // Takes the keyboard focus, so Tab stays in the dialog and Esc closes it
+    focus: true
     padding: 24
 
     background: Rectangle {
@@ -89,6 +91,7 @@ Popup {
 
             IconButton {
                 glyph: "✕"
+                text: qsTr("Close")
                 onClicked: dialog.close()
             }
         }
@@ -163,17 +166,10 @@ Popup {
                                 font.bold: true
                             }
 
-                            Text {
+                            LinkButton {
                                 visible: (entry.modelData.url || "") !== ""
                                 text: qsTr("Open on GitHub")
-                                color: Theme.accent
-                                font.pixelSize: 11
-
-                                MouseArea {
-                                    anchors.fill: parent
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: Qt.openUrlExternally(entry.modelData.url)
-                                }
+                                onClicked: Qt.openUrlExternally(entry.modelData.url)
                             }
                         }
 

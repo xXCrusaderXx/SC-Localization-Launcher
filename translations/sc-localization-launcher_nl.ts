@@ -40,6 +40,10 @@
         <translation>Profielback-ups</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
         <source>Choose a game folder first.</source>
         <translation>Kies eerst een spelmap.</translation>
     </message>
@@ -263,8 +267,16 @@
         <translation>Vertaling voor spelversie %1, het spel is %2: nieuwe teksten blijven Engels</translation>
     </message>
     <message>
+        <source>Translation for %1</source>
+        <translation>Vertaling voor %1</translation>
+    </message>
+    <message>
         <source>Choose folder</source>
         <translation>Map kiezen</translation>
+    </message>
+    <message>
+        <source>Choose the folder of %1</source>
+        <translation>Map van %1 kiezen</translation>
     </message>
     <message>
         <source>What changed</source>
@@ -507,6 +519,10 @@
         <source>No tiles chosen.</source>
         <translation>Geen tegels gekozen.</translation>
     </message>
+    <message>
+        <source>Opens the statistics</source>
+        <translation>Opent de statistieken</translation>
+    </message>
 </context>
 <context>
     <name>DashboardDialog</name>
@@ -519,12 +535,28 @@
         <translation>Tot %1 tegels, in deze volgorde. Het hoofdvenster toont zoveel rijen als er passen.</translation>
     </message>
     <message>
+        <source>Move %1 up</source>
+        <translation>%1 omhoog verplaatsen</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>%1 omlaag verplaatsen</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>%1 verwijderen</translation>
+    </message>
+    <message>
         <source>More tiles</source>
         <translation>Meer tegels</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Sluiten</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation>%1 toevoegen</translation>
     </message>
     <message>
         <source>Save</source>
@@ -722,6 +754,10 @@
         <translation>Installatie controleren</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
         <source>Checking …</source>
         <translation>Controleren …</translation>
     </message>
@@ -785,6 +821,10 @@
         <translation>Wordt in de user.cfg van het kanaal geschreven, de grafische API in de GraphicsSettings.json van het spel. Al het andere in deze bestanden blijft zoals het is.</translation>
     </message>
     <message>
+        <source>Channel</source>
+        <translation>Kanaal</translation>
+    </message>
+    <message>
         <source>Graphics API</source>
         <translation>Grafische API</translation>
     </message>
@@ -819,6 +859,10 @@
 </context>
 <context>
     <name>InterfaceLanguageBox</name>
+    <message>
+        <source>Language of the launcher</source>
+        <translation>Taal van de launcher</translation>
+    </message>
     <message>
         <source>Automatic (system language)</source>
         <translation>Automatisch (systeemtaal)</translation>
@@ -874,6 +918,10 @@
         <translation>Launcher-update</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
         <source>Checking for a new version …</source>
         <translation>Zoeken naar een nieuwe versie …</translation>
     </message>
@@ -904,6 +952,10 @@
     <message>
         <source>Version %1</source>
         <translation>Versie %1</translation>
+    </message>
+    <message>
+        <source>Release notes</source>
+        <translation>Release-opmerkingen</translation>
     </message>
     <message>
         <source>Check again</source>
@@ -1037,6 +1089,22 @@
     <message>
         <source>COMMUNITY TRANSLATIONS FOR WINDOWS</source>
         <translation>COMMUNITYVERTALINGEN VOOR WINDOWS</translation>
+    </message>
+    <message>
+        <source>Launcher update</source>
+        <translation>Launcher-update</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Instellingen</translation>
+    </message>
+    <message>
+        <source>Minimize</source>
+        <translation>Minimaliseren</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>Venster sluiten</translation>
     </message>
     <message>
         <source>GAME CHANNELS</source>
@@ -1196,6 +1264,14 @@
         <source>Not set</source>
         <translation>Niet ingesteld</translation>
     </message>
+    <message>
+        <source>%1: open folder</source>
+        <translation>%1: map openen</translation>
+    </message>
+    <message>
+        <source>%1: choose folder</source>
+        <translation>%1: map kiezen</translation>
+    </message>
 </context>
 <context>
     <name>ProgramsDialog</name>
@@ -1206,6 +1282,14 @@
     <message>
         <source>Started when Star Citizen starts or, if chosen, already with the RSI Launcher, also when they were started without this launcher. The launcher has to be open, e.g. in the system tray. Quotes work as in a shell; for variables or pipes, start a script or sh -c &apos;…&apos;.</source>
         <translation>Starten zodra Star Citizen of, indien gekozen, al de RSI Launcher start, ook als ze zonder deze launcher zijn gestart. De launcher moet daarvoor open zijn, bijv. in het systeemvak. Aanhalingstekens werken als in een shell; start voor variabelen of pipes een script of sh -c &apos;…&apos;.</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Opdracht</translation>
+    </message>
+    <message>
+        <source>Remove this program</source>
+        <translation>Dit programma verwijderen</translation>
     </message>
     <message>
         <source>Active</source>
@@ -1261,6 +1345,10 @@
     <message>
         <source>Settings</source>
         <translation>Instellingen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
     </message>
     <message>
         <source>BEHAVIOUR</source>
@@ -1922,6 +2010,10 @@
         <translation>Sluiten</translation>
     </message>
     <message>
+        <source>Channel</source>
+        <translation>Kanaal</translation>
+    </message>
+    <message>
         <source>Save</source>
         <translation>Opslaan</translation>
     </message>
@@ -1960,6 +2052,10 @@
         <translation>Releases van %1 op GitHub</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
         <source>Asking GitHub …</source>
         <translation>GitHub wordt gevraagd …</translation>
     </message>
@@ -1989,6 +2085,14 @@
     <message>
         <source>What&apos;s new in version %1</source>
         <translation>Nieuw in versie %1</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
+        <source>Release notes</source>
+        <translation>Release-opmerkingen</translation>
     </message>
     <message>
         <source>OK</source>

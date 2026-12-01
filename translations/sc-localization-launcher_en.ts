@@ -40,6 +40,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Choose a game folder first.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -263,7 +267,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Translation for %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Choose folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose the folder of %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -507,6 +519,10 @@
         <source>No tiles chosen.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Opens the statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>DashboardDialog</name>
@@ -519,11 +535,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Move %1 up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>More tiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -722,6 +754,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Checking …</source>
         <translation type="unfinished"></translation>
     </message>
@@ -785,6 +821,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Graphics API</source>
         <translation type="unfinished"></translation>
     </message>
@@ -819,6 +859,10 @@
 </context>
 <context>
     <name>InterfaceLanguageBox</name>
+    <message>
+        <source>Language of the launcher</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>Automatic (system language)</source>
         <translation type="unfinished"></translation>
@@ -870,6 +914,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Checking for a new version …</source>
         <translation type="unfinished"></translation>
     </message>
@@ -895,6 +943,10 @@
     </message>
     <message>
         <source>Version %1 is installed. Restart the launcher to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Release notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1082,6 +1134,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Launcher update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Minimize</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Starting the RSI Launcher …</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1196,6 +1264,14 @@
         <source>Not set</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>%1: open folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1: choose folder</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ProgramsDialog</name>
@@ -1205,6 +1281,14 @@
     </message>
     <message>
         <source>Started when Star Citizen starts or, if chosen, already with the RSI Launcher, also when they were started without this launcher. The launcher has to be open, e.g. in the system tray. Quotes work as in a shell; for variables or pipes, start a script or sh -c &apos;…&apos;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove this program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1260,6 +1344,10 @@
     </message>
     <message>
         <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1922,6 +2010,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1960,6 +2052,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Asking GitHub …</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1988,6 +2084,14 @@
     <name>WhatsNewDialog</name>
     <message>
         <source>What&apos;s new in version %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Release notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

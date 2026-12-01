@@ -216,6 +216,8 @@ ApplicationWindow {
     Item {
         id: header
 
+        // Covered by the settings, which keep the keyboard focus to themselves
+        enabled: !settingsPanel.open
         anchors {
             left: parent.left
             right: parent.right
@@ -278,6 +280,7 @@ ApplicationWindow {
             IconButton {
                 objectName: "launcherUpdateButton"
                 glyph: "⇩"
+                text: qsTr("Launcher update")
 
                 onClicked: {
                     // Only ask GitHub again when nothing is known or in progress yet
@@ -299,17 +302,23 @@ ApplicationWindow {
             }
 
             IconButton {
+                id: settingsButton
+
+                objectName: "settingsButton"
                 glyph: "⚙"
+                text: qsTr("Settings")
                 onClicked: settingsPanel.open = true
             }
 
             IconButton {
                 glyph: "—"
+                text: qsTr("Minimize")
                 onClicked: window.showMinimized()
             }
 
             IconButton {
                 glyph: "✕"
+                text: qsTr("Close window")
                 hoverColor: Theme.danger
                 onClicked: window.close()
             }
@@ -319,6 +328,7 @@ ApplicationWindow {
     ColumnLayout {
         id: mainColumn
 
+        enabled: !settingsPanel.open
         anchors {
             left: parent.left
             top: header.bottom
@@ -344,21 +354,10 @@ ApplicationWindow {
                 Layout.fillWidth: true
             }
 
-            Text {
+            LinkButton {
                 text: window.searchBusy ? qsTr("Searching …") : qsTr("Search automatically")
-                color: searchMouse.containsMouse ? Theme.text : Theme.accent
-                font.pixelSize: 11
-                font.bold: true
-
-                MouseArea {
-                    id: searchMouse
-                    anchors.fill: parent
-                    anchors.margins: -6
-                    hoverEnabled: true
-                    enabled: !window.searchBusy && !window.updateBusy
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: backend.autoSearch()
-                }
+                enabled: !window.searchBusy && !window.updateBusy
+                onClicked: backend.autoSearch()
             }
         }
 
@@ -423,45 +422,9 @@ ApplicationWindow {
                 RowLayout {
                     spacing: 10
 
-                    component PillButton: Rectangle {
-                        id: pill
-
-                        property alias text: pillLabel.text
-                        property bool primary: false
-                        property bool active: true
-
-                        signal clicked
-
-                        implicitWidth: pillLabel.implicitWidth + 28
-                        implicitHeight: 32
-                        radius: 16
-                        opacity: active ? 1 : 0.5
-                        color: primary ? Theme.accent : pillMouse.containsMouse ? Theme.hover : "transparent"
-                        border.color: Theme.accent
-
-                        Text {
-                            id: pillLabel
-
-                            anchors.centerIn: parent
-                            color: pill.primary ? Theme.background : Theme.accent
-                            font.pixelSize: 12
-                            font.bold: true
-                        }
-
-                        MouseArea {
-                            id: pillMouse
-
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            enabled: pill.active
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: pill.clicked()
-                        }
-                    }
-
                     PillButton {
                         primary: true
-                        active: !window.searchBusy
+                        enabled: !window.searchBusy
                         text: window.searchBusy ? qsTr("Searching …") : qsTr("Search automatically")
                         onClicked: backend.autoSearch()
                     }
@@ -503,6 +466,7 @@ ApplicationWindow {
     Item {
         id: footer
 
+        enabled: !settingsPanel.open
         anchors {
             left: parent.left
             right: parent.right
@@ -549,7 +513,7 @@ ApplicationWindow {
                         }
                     }
 
-                    Text {
+                    LinkText {
                         text: {
                             if (window.updateBusy)
                                 return qsTr("Downloading translations …");
@@ -574,8 +538,6 @@ ApplicationWindow {
                             return window.updateReady ? qsTr("Ready") : qsTr("Choose a game folder or use the automatic search");
                         }
                         color: Theme.muted
-                        textFormat: Text.StyledText
-                        linkColor: Theme.accent
                         onLinkActivated: backend.openLogFolder()
                         font.pixelSize: 11
                     }
@@ -586,7 +548,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
             }
 
-            Rectangle {
+            AbstractButton {
                 id: updateButton
 
                 readonly property bool busy: window.updateBusy || window.gameStarting
@@ -596,22 +558,33 @@ ApplicationWindow {
                 // until the game itself runs
                 readonly property bool clickable: window.updateReady && !busy && !window.gamePlaying && !(window.launchAfterUpdate && window.gameRunning)
 
+                objectName: "updateButton"
                 Layout.preferredWidth: 270
                 Layout.preferredHeight: 52
-                radius: 26
-                clip: true
+                padding: 0
+                enabled: clickable
+                hoverEnabled: true
+                focusPolicy: Qt.StrongFocus
+                Accessible.name: text
                 opacity: clickable || busy || window.gameRunning ? 1 : 0.45
-                scale: updateMouse.pressed ? 0.97 : updateMouse.containsMouse && clickable ? 1.03 : 1
-                gradient: Gradient {
-                    orientation: Gradient.Horizontal
-                    GradientStop {
-                        position: 0
-                        color: Theme.accent
-                    }
-                    GradientStop {
-                        position: 1
-                        color: Theme.accent2
-                    }
+                scale: pressed ? 0.97 : hovered && clickable ? 1.03 : 1
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
+                onClicked: startsOnly ? backend.startGame() : backend.startUpdate()
+                text: {
+                    if (window.updateBusy)
+                        return qsTr("Updating …");
+                    if (window.gameStarting)
+                        return qsTr("Starting game …");
+                    if (!window.updateReady)
+                        return qsTr("No game folder set");
+                    if (window.gamePlaying)
+                        return qsTr("Game running");
+                    if (!window.launchAfterUpdate)
+                        return qsTr("Update translations");
+                    if (window.gameRunning)
+                        return qsTr("Running");
+                    return updateButton.startsOnly ? qsTr("Start") : qsTr("Update & start");
                 }
 
                 Behavior on scale {
@@ -620,52 +593,54 @@ ApplicationWindow {
                     }
                 }
 
-                // Shimmer while the update or the game start is running
-                Rectangle {
-                    visible: updateButton.busy
-                    width: parent.width * 0.35
-                    height: parent.height
-                    radius: parent.radius
-                    color: Qt.rgba(1, 1, 1, 0.25)
+                HoverHandler {
+                    cursorShape: Qt.PointingHandCursor
+                }
 
-                    NumberAnimation on x {
-                        running: updateButton.busy
-                        loops: Animation.Infinite
-                        from: -updateButton.width * 0.35
-                        to: updateButton.width
-                        duration: 1100
+                background: Rectangle {
+                    radius: 26
+                    clip: true
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop {
+                            position: 0
+                            color: Theme.accent
+                        }
+                        GradientStop {
+                            position: 1
+                            color: Theme.accent2
+                        }
+                    }
+
+                    // Shimmer while the update or the game start is running
+                    Rectangle {
+                        visible: updateButton.busy
+                        width: parent.width * 0.35
+                        height: parent.height
+                        radius: parent.radius
+                        color: Qt.rgba(1, 1, 1, 0.25)
+
+                        NumberAnimation on x {
+                            running: updateButton.busy
+                            loops: Animation.Infinite
+                            from: -updateButton.width * 0.35
+                            to: updateButton.width
+                            duration: 1100
+                        }
                     }
                 }
 
-                Text {
-                    anchors.centerIn: parent
-                    text: {
-                        if (window.updateBusy)
-                            return qsTr("Updating …");
-                        if (window.gameStarting)
-                            return qsTr("Starting game …");
-                        if (!window.updateReady)
-                            return qsTr("No game folder set");
-                        if (window.gamePlaying)
-                            return qsTr("Game running");
-                        if (!window.launchAfterUpdate)
-                            return qsTr("Update translations");
-                        if (window.gameRunning)
-                            return qsTr("Running");
-                        return updateButton.startsOnly ? qsTr("Start") : qsTr("Update & start");
-                    }
+                contentItem: Text {
+                    text: updateButton.text
                     color: "white"
                     font.pixelSize: 15
                     font.bold: true
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
                 }
 
-                MouseArea {
-                    id: updateMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    enabled: updateButton.clickable
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: updateButton.startsOnly ? backend.startGame() : backend.startUpdate()
+                FocusRing {
+                    radius: 29
                 }
             }
         }
@@ -917,6 +892,34 @@ ApplicationWindow {
     Shortcut {
         sequence: "Esc"
         onActivated: settingsPanel.open = false
+    }
+
+    // Opening the settings moves the keyboard focus into them, closing them returns it to the settings button
+    Connections {
+        target: settingsPanel
+        function onOpenChanged() {
+            if (settingsPanel.open)
+                settingsPanel.takeFocus();
+            else
+                settingsButton.forceActiveFocus();
+        }
+    }
+
+    // A control that gets the keyboard focus in a scrolled area is scrolled into view, also in the dialogs
+    onActiveFocusItemChanged: {
+        const item = activeFocusItem;
+        for (let view = item ? item.parent : null; view; view = view.parent) {
+            if (view.contentY === undefined || view.flickableDirection === undefined)
+                continue;
+            const top = item.mapToItem(view.contentItem, 0, 0).y - 8;
+            const bottom = top + item.height + 16;
+            const lowest = Math.max(view.originY, view.originY + view.contentHeight - view.height);
+            if (top < view.contentY || bottom - top > view.height)
+                view.contentY = Math.min(Math.max(view.originY, top), lowest);
+            else if (bottom > view.contentY + view.height)
+                view.contentY = Math.min(bottom - view.height, lowest);
+            break;
+        }
     }
 
     FolderDialog {

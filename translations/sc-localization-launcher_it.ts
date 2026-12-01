@@ -40,6 +40,10 @@
         <translation>Backup del profilo</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
         <source>Choose a game folder first.</source>
         <translation>Scegli prima una cartella di gioco.</translation>
     </message>
@@ -263,8 +267,16 @@
         <translation>Traduzione per la versione %1 del gioco, il gioco è alla %2: i nuovi testi restano in inglese</translation>
     </message>
     <message>
+        <source>Translation for %1</source>
+        <translation>Traduzione per %1</translation>
+    </message>
+    <message>
         <source>Choose folder</source>
         <translation>Scegli cartella</translation>
+    </message>
+    <message>
+        <source>Choose the folder of %1</source>
+        <translation>Scegli la cartella di %1</translation>
     </message>
     <message>
         <source>What changed</source>
@@ -507,6 +519,10 @@
         <source>No tiles chosen.</source>
         <translation>Nessun riquadro scelto.</translation>
     </message>
+    <message>
+        <source>Opens the statistics</source>
+        <translation>Apre le statistiche</translation>
+    </message>
 </context>
 <context>
     <name>DashboardDialog</name>
@@ -519,12 +535,28 @@
         <translation>Fino a %1 riquadri, in questo ordine. La finestra principale mostra quante righe ci stanno.</translation>
     </message>
     <message>
+        <source>Move %1 up</source>
+        <translation>Sposta %1 in alto</translation>
+    </message>
+    <message>
+        <source>Move %1 down</source>
+        <translation>Sposta %1 in basso</translation>
+    </message>
+    <message>
+        <source>Remove %1</source>
+        <translation>Rimuovi %1</translation>
+    </message>
+    <message>
         <source>More tiles</source>
         <translation>Altri riquadri</translation>
     </message>
     <message>
         <source>Close</source>
         <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Add %1</source>
+        <translation>Aggiungi %1</translation>
     </message>
     <message>
         <source>Save</source>
@@ -722,6 +754,10 @@
         <translation>Controlla l&apos;installazione</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
         <source>Checking …</source>
         <translation>Controllo …</translation>
     </message>
@@ -785,6 +821,10 @@
         <translation>Scritto nello user.cfg del canale, l&apos;API grafica nel GraphicsSettings.json del gioco. Tutto il resto in questi file rimane invariato.</translation>
     </message>
     <message>
+        <source>Channel</source>
+        <translation>Canale</translation>
+    </message>
+    <message>
         <source>Graphics API</source>
         <translation>API grafica</translation>
     </message>
@@ -819,6 +859,10 @@
 </context>
 <context>
     <name>InterfaceLanguageBox</name>
+    <message>
+        <source>Language of the launcher</source>
+        <translation>Lingua del launcher</translation>
+    </message>
     <message>
         <source>Automatic (system language)</source>
         <translation>Automatica (lingua di sistema)</translation>
@@ -874,6 +918,10 @@
         <translation>Aggiornamento del launcher</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
         <source>Checking for a new version …</source>
         <translation>Ricerca di una nuova versione …</translation>
     </message>
@@ -904,6 +952,10 @@
     <message>
         <source>Version %1</source>
         <translation>Versione %1</translation>
+    </message>
+    <message>
+        <source>Release notes</source>
+        <translation>Note di rilascio</translation>
     </message>
     <message>
         <source>Check again</source>
@@ -1037,6 +1089,22 @@
     <message>
         <source>COMMUNITY TRANSLATIONS FOR WINDOWS</source>
         <translation>TRADUZIONI DELLA COMMUNITY PER WINDOWS</translation>
+    </message>
+    <message>
+        <source>Launcher update</source>
+        <translation>Aggiornamento del launcher</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Impostazioni</translation>
+    </message>
+    <message>
+        <source>Minimize</source>
+        <translation>Riduci a icona</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>Chiudi la finestra</translation>
     </message>
     <message>
         <source>GAME CHANNELS</source>
@@ -1196,6 +1264,14 @@
         <source>Not set</source>
         <translation>Non impostato</translation>
     </message>
+    <message>
+        <source>%1: open folder</source>
+        <translation>%1: apri cartella</translation>
+    </message>
+    <message>
+        <source>%1: choose folder</source>
+        <translation>%1: scegli cartella</translation>
+    </message>
 </context>
 <context>
     <name>ProgramsDialog</name>
@@ -1206,6 +1282,14 @@
     <message>
         <source>Started when Star Citizen starts or, if chosen, already with the RSI Launcher, also when they were started without this launcher. The launcher has to be open, e.g. in the system tray. Quotes work as in a shell; for variables or pipes, start a script or sh -c &apos;…&apos;.</source>
         <translation>Avviati all&apos;avvio di Star Citizen o, se scelto, già con l&apos;RSI Launcher, anche se sono stati avviati senza questo launcher. Il launcher deve essere aperto, ad es. nell&apos;area di notifica. Le virgolette funzionano come in una shell; per variabili o pipe avvia uno script o sh -c &apos;…&apos;.</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Comando</translation>
+    </message>
+    <message>
+        <source>Remove this program</source>
+        <translation>Rimuovi questo programma</translation>
     </message>
     <message>
         <source>Active</source>
@@ -1261,6 +1345,10 @@
     <message>
         <source>Settings</source>
         <translation>Impostazioni</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
     </message>
     <message>
         <source>BEHAVIOUR</source>
@@ -1922,6 +2010,10 @@
         <translation>Chiudi</translation>
     </message>
     <message>
+        <source>Channel</source>
+        <translation>Canale</translation>
+    </message>
+    <message>
         <source>Save</source>
         <translation>Salva</translation>
     </message>
@@ -1960,6 +2052,10 @@
         <translation>Release di %1 su GitHub</translation>
     </message>
     <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
         <source>Asking GitHub …</source>
         <translation>Richiesta a GitHub in corso …</translation>
     </message>
@@ -1989,6 +2085,14 @@
     <message>
         <source>What&apos;s new in version %1</source>
         <translation>Novità della versione %1</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Release notes</source>
+        <translation>Note di rilascio</translation>
     </message>
     <message>
         <source>OK</source>

@@ -12,6 +12,8 @@ Switch {
     signal switched(bool on)
 
     checkable: false
+    // Set, not implied: Qt 6.4 does not name controls that existed before a screen reader started
+    Accessible.name: text
     onClicked: switched(!checked)
     enabled: !comingSoon
     padding: 0
@@ -24,6 +26,12 @@ Switch {
         radius: 11
         color: control.checked ? Theme.accent : Theme.inputBackground
         border.color: Theme.border
+
+        // On the switch, not around its texts
+        FocusRing {
+            visible: control.visualFocus
+            radius: 14
+        }
 
         Behavior on color {
             ColorAnimation {

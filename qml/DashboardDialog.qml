@@ -82,6 +82,7 @@ Popup {
 
             IconButton {
                 glyph: "✕"
+                text: qsTr("Close")
                 onClicked: dialog.close()
             }
         }
@@ -121,18 +122,21 @@ Popup {
 
                         IconButton {
                             glyph: "↑"
+                            text: qsTr("Move %1 up").arg(dialog.labelOf(modelData))
                             opacity: index > 0 ? 1 : 0.3
                             onClicked: if (index > 0) dialog.move(index, -1)
                         }
 
                         IconButton {
                             glyph: "↓"
+                            text: qsTr("Move %1 down").arg(dialog.labelOf(modelData))
                             opacity: index < dialog.chosen.length - 1 ? 1 : 0.3
                             onClicked: if (index < dialog.chosen.length - 1) dialog.move(index, 1)
                         }
 
                         IconButton {
                             glyph: "✕"
+                            text: qsTr("Remove %1").arg(dialog.labelOf(modelData))
                             onClicked: dialog.chosen = dialog.chosen.filter((_, i) => i !== index)
                         }
                     }
@@ -165,6 +169,7 @@ Popup {
                         IconButton {
                             objectName: "addTile_" + modelData
                             glyph: "+"
+                            text: qsTr("Add %1").arg(dialog.labelOf(modelData))
                             onClicked: if (dialog.chosen.length < dialog.maxTiles) dialog.chosen = dialog.chosen.concat([modelData])
                         }
                     }

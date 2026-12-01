@@ -9,6 +9,10 @@ Button {
     leftPadding: 16
     rightPadding: 16
     opacity: enabled ? 1 : 0.5
+    // Set, not implied: Qt 6.4 does not name controls that existed before a screen reader started
+    Accessible.name: text
+    Keys.onReturnPressed: clicked()
+    Keys.onEnterPressed: clicked()
 
     contentItem: Text {
         text: button.text
@@ -37,5 +41,9 @@ Button {
                 color: Theme.accent2
             }
         }
+    }
+
+    FocusRing {
+        radius: button.height / 2 + 3
     }
 }
