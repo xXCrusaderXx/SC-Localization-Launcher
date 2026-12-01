@@ -12,9 +12,11 @@ AbstractButton {
     padding: 0
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
+    // Set, not implied: Qt 6.4 does not name controls that existed before a screen reader started
+    Accessible.name: text
     opacity: enabled ? 1 : 0.5
-    Keys.onReturnPressed: click()
-    Keys.onEnterPressed: click()
+    Keys.onReturnPressed: clicked()
+    Keys.onEnterPressed: clicked()
 
     HoverHandler {
         cursorShape: Qt.PointingHandCursor

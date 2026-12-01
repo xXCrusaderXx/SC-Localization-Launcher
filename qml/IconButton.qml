@@ -14,8 +14,10 @@ AbstractButton {
     padding: 0
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
-    Keys.onReturnPressed: click()
-    Keys.onEnterPressed: click()
+    // Set, not implied: Qt 6.4 does not name controls that existed before a screen reader started
+    Accessible.name: text
+    Keys.onReturnPressed: clicked()
+    Keys.onEnterPressed: clicked()
 
     ToolTip.visible: hovered && text !== ""
     ToolTip.text: text

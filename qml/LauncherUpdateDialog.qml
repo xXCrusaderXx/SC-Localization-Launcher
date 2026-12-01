@@ -148,6 +148,8 @@ Popup {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredHeight: notes.implicitHeight
+            // Wraps the notes at the dialog width instead of growing with them
+            contentWidth: availableWidth
             visible: dialog.status === "available" && (dialog.selfUpdate.notes || "") !== ""
             clip: true
 

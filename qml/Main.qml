@@ -565,10 +565,11 @@ ApplicationWindow {
                 enabled: clickable
                 hoverEnabled: true
                 focusPolicy: Qt.StrongFocus
+                Accessible.name: text
                 opacity: clickable || busy || window.gameRunning ? 1 : 0.45
                 scale: pressed ? 0.97 : hovered && clickable ? 1.03 : 1
-                Keys.onReturnPressed: click()
-                Keys.onEnterPressed: click()
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
                 onClicked: startsOnly ? backend.startGame() : backend.startUpdate()
                 text: {
                     if (window.updateBusy)

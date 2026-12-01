@@ -58,6 +58,8 @@ Popup {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredHeight: notes.implicitHeight
+            // Wraps the notes at the dialog width instead of growing with them
+            contentWidth: availableWidth
             clip: true
 
             // Read-only text area: Tab reaches it, the arrow keys scroll it, and screen readers can read it

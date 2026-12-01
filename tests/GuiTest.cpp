@@ -198,6 +198,8 @@ class GuiTest : public QObject
         nlohmann::json releases = nlohmann::json::array({{{"tag_name", "v0.6.0"}, {"body", "- Notes of this version"}}});
         server.setFile("/releases", QByteArray::fromStdString(releases.dump()));
 
+        // As with a screen reader running: controls fill in their accessible names
+        QAccessible::setActive(true);
         bridge = std::make_unique<BackendBridge>();
         engine = std::make_unique<QQmlApplicationEngine>();
         engine->rootContext()->setContextProperty("backend", bridge.get());
@@ -1320,8 +1322,6 @@ class GuiTest : public QObject
     }
     void everyControlHasANameAndTheKeyboard ()
     {
-        // Controls name themselves (text, Accessible.name) once a screen reader is there
-        QAccessible::setActive(true);
         QStringList problems = keyboardProblems(window->contentItem());
 
         auto* panel = engine->rootObjects().first()->findChild<QQuickItem*>("settingsPanel");

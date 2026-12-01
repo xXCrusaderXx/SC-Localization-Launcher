@@ -149,9 +149,10 @@ ColumnLayout {
                 hoverEnabled: true
                 focusPolicy: Qt.StrongFocus
                 text: dashboard.labelOf(modelData) + ": " + dashboard.valueOf(modelData) + (dashboard.detailOf(modelData) ? ", " + dashboard.detailOf(modelData) : "")
+                Accessible.name: text
                 Accessible.description: qsTr("Opens the statistics")
-                Keys.onReturnPressed: click()
-                Keys.onEnterPressed: click()
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
                 onClicked: dashboard.statisticsRequested()
 
                 HoverHandler {

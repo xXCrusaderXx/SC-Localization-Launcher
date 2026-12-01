@@ -9,8 +9,10 @@ Button {
     leftPadding: 16
     rightPadding: 16
     opacity: enabled ? 1 : 0.5
-    Keys.onReturnPressed: click()
-    Keys.onEnterPressed: click()
+    // Set, not implied: Qt 6.4 does not name controls that existed before a screen reader started
+    Accessible.name: text
+    Keys.onReturnPressed: clicked()
+    Keys.onEnterPressed: clicked()
 
     contentItem: Text {
         text: button.text

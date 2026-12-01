@@ -12,6 +12,8 @@ Switch {
     signal switched(bool on)
 
     checkable: false
+    // Set, not implied: Qt 6.4 does not name controls that existed before a screen reader started
+    Accessible.name: text
     onClicked: switched(!checked)
     enabled: !comingSoon
     padding: 0
