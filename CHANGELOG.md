@@ -5,6 +5,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-02
+
+Accessibility: the whole launcher works with the keyboard alone and tells screen readers what each control does.
+
+### Added
+
+- Every button, switch, field and link can be reached with Tab and Shift+Tab and used with Space or Enter. The control with the keyboard focus has an accent-coloured outline; a mouse click leaves none. Lists scroll so the focused control stays visible.
+- Esc closes the settings panel and every dialog, and the focus returns to where it was. While one is open, Tab stays inside it. Tab also leaves the multi-line fields ("Own texts", own `user.cfg` lines) instead of typing a tab.
+- Screen readers such as Orca read a name for every control, including the buttons that only show a symbol (e.g. "Settings", "Repair", "What changed"), the dashboard tiles with their value, and the fields in the dialogs. The buttons with a symbol also show their name as a tooltip.
+
+### Changed
+
+- The item values written into the translations were updated from the Star Citizen Wiki API.
+
 ## [1.5.0] - 2026-11-29
 
 Test channels from LIVE, your own texts in the translation, and what changed in a translation update.
@@ -244,6 +258,9 @@ First release as *SC Localization Launcher*.
 - Only one launcher runs at a time; starting it again brings the open window to the front instead of running two launchers that write the same settings and game folders.
 
 [Unreleased]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.3.0...v1.4.0
+[1.6.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/xXCrusaderXx/SC-Localization-Launcher/compare/v1.2.0...v1.3.0
